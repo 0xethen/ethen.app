@@ -5,7 +5,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import css from "#/index.css?url";
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: (ctx) => ({
     meta: [
       {
         charSet: "utf-8",
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "ethen.app",
+        title: ctx.match._notFound ? "Not found" : "ethen.app",
       },
     ],
     links: [

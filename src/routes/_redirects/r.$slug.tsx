@@ -11,7 +11,7 @@ const redirects: Record<string, string> = {
     "https://docs.google.com/forms/d/e/1FAIpQLSdrubCasclDRKro5imylsB1zlUW6cKrwQWAvjZpbHG0Bb9tzg/viewform",
   nsbea:
     "/withGCPS/https://docs.google.com/forms/d/e/1FAIpQLSfA5C7ks0cOOiVBo37Aw2V2Kc9vAZiGCfDZac_D9m7C80-F4Q/viewform",
-  shirtqr: "/randomheat",
+  heat: "/randomheat",
 };
 
 const to = (href: string) => {
@@ -33,9 +33,8 @@ export const Route = createFileRoute("/_redirects/r/$slug")({
   loader: ({ params }) => {
     const { slug } = params;
 
-    if (redirects[slug]) {
-      return Route.redirect(to(redirects[slug]));
-    }
+    if (!slug) return Route.redirect({ to: "/" });
+    if (redirects[slug]) return Route.redirect(to(redirects[slug]));
 
     throw notFound();
   },
