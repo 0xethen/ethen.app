@@ -11,6 +11,7 @@ const redirects: Record<string, string> = {
     "https://docs.google.com/forms/d/e/1FAIpQLSdrubCasclDRKro5imylsB1zlUW6cKrwQWAvjZpbHG0Bb9tzg/viewform",
   nsbea:
     "/withGCPS/https://docs.google.com/forms/d/e/1FAIpQLSfA5C7ks0cOOiVBo37Aw2V2Kc9vAZiGCfDZac_D9m7C80-F4Q/viewform",
+  templatesforsmash: "https://drive.google.com/drive/folders/1yGoOBwB9W9oxlbWyGUETLzPZYORvt0_b", // TODO: on rewind page add official credit with link to twitter.com/templatesforsmash and this folder
   heat: "/randomheat",
 };
 
