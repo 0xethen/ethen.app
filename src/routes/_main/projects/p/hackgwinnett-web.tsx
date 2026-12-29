@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_main/projects/p/hackgwinnett-web")({
 function RouteComponent() {
   return (
     <div className="flex flex-col gap-4 mx-auto max-w-6xl">
-      <img src="https://hgm.ethen.app/assets/posts/covers/newsite-hackathon-page.png" />
+      <img src="https://hgm.ethen.app/assets/posts/covers/newsite-hackathon-page-resize.png" />
       <Separator />
       <p>
         A sleek, new site for HackGwinnett that makes it a lot easier for guests to find information
@@ -27,12 +27,12 @@ function RouteComponent() {
       <Separator />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <EnlargeImage src="/assets/Screenshot2026-08-11at6.59.21PM.png" />
-        <EnlargeImage src="/assets/Screenshot 2026-08-11 at 6.59.23PM.png" />
+        <EnlargeImage src="/assets/Screenshot 2026-12-29 at 13.20.36.png" />
         {/*<img src="/assets/Screenshot 2026-08-11 at 6.59.21 PM.png" className="w-xl" />
           <img src="/assets/Screenshot 2026-08-11 at 6.59.23 PM.png" className="w-xl" />*/}
       </div>
       <p className="text-sm text-muted-fg">
-        Beta version nearly matches performance & accessibility while performing higher in Code Best
+        Beta version improves performance, matches accessibility, and performs higher in Code Best
         Practices & SEO/GEO
       </p>
       <p>
