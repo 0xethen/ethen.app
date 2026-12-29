@@ -21,7 +21,7 @@ function RouteComponent() {
       <p>
         send me a message:{"  "}
         <span className="font-mono">
-          public{" "}[{" "}a{" "}t{" "}]{" "}(this_domain)
+          public{" "}[{" "}a&nbsp;t{" "}]{" "}(this site domain, not gmail)
         </span>
       </p>
       <p>
