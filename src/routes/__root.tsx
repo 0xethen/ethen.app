@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
+import { EscapeBack } from "#/components/EscapeBack";
 import css from "#/index.css?url";
 
 export const Route = createRootRoute({
@@ -41,6 +42,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <EscapeBack />
         <TanStackDevtools
           config={{
             position: "bottom-right",

@@ -6,16 +6,16 @@ export const Route = createFileRoute("/randomheat/")({
   component: RouteComponent,
 });
 
+// The pattern needs `/public`, or it finds no files. The addresses don't have it.
 const images = Object.values(
-  import.meta.glob("/public/assets/randomheat/*", {
+  import.meta.glob<string>("/public/assets/randomheat/*", {
     eager: true,
     import: "default",
     query: "?url",
   }),
-) as string[];
+).map((url) => url.replace("/public", ""));
 
-const randomListItem = (list: string[]) =>
-  list[Math.floor(Math.random() * list.length)].replace("/public", "");
+const randomListItem = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 
 function RouteComponent() {
   const [image, setImage] = useState(() => randomListItem(images));

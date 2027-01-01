@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_main")({
 
 function RouteComponent() {
   return (
-    <div className="p-8">
+    <div className="min-h-svh p-8">
       <Header />
       <hr className="my-2" />
       <div>

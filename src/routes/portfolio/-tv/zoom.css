@@ -1,0 +1,173 @@
+/* The zoom between the TV's screens, and to and from the other pages. It's for the whole site, because
+   the styles of the TV aren't there on a page that zooms back into it. */
+
+/* zoom.ts marks what the two screens have in common: the icon on one, the whole app on the other. */
+[data-zoom] {
+  view-transition-name: tv-app;
+  /* The browser takes a flat picture, and a tilted one doesn't land on its place. */
+  transform: none !important;
+}
+
+html[data-tv-zoom]::view-transition-group(tv-app) {
+  animation-duration: 0.56s;
+  animation-timing-function: cubic-bezier(0.3, 0.85, 0.22, 1);
+}
+
+html[data-tv-zoom]::view-transition-image-pair(tv-app) {
+  isolation: auto;
+  overflow: clip;
+  animation: tv-corners 0.56s cubic-bezier(0.3, 0.85, 0.22, 1) both;
+}
+
+/* Not the same one in reverse: that runs its curve backward too, and the corners fall behind. */
+html[data-tv-zoom="out"]::view-transition-image-pair(tv-app) {
+  animation-name: tv-corners-out;
+}
+
+@keyframes tv-corners {
+  from {
+    border-radius: 11%/18%;
+  }
+}
+
+@keyframes tv-corners-out {
+  to {
+    border-radius: 11%/18%;
+  }
+}
+
+/* Both pictures fill the shape while it grows, so neither of them stretches. */
+html[data-tv-zoom]::view-transition-old(tv-app),
+html[data-tv-zoom]::view-transition-new(tv-app) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+/* The new one comes in over the old one. With both half clear, the wall would show through. */
+html[data-tv-zoom]::view-transition-old(tv-app) {
+  animation: none;
+}
+
+html[data-tv-zoom~="in"]::view-transition-new(tv-app) {
+  animation: tv-show 0.3s ease-out both;
+}
+
+/* A page has other things in it than the icon, so the logo leaves before they come. */
+html[data-tv-zoom~="page"]::view-transition-image-pair(tv-app),
+html[data-tv-zoom="out"]::view-transition-image-pair(tv-app) {
+  background: #0a0a0c;
+}
+
+html[data-tv-zoom~="page"]::view-transition-old(tv-app) {
+  animation: tv-logo-out 0.24s ease-out both;
+}
+
+html[data-tv-zoom~="page"]::view-transition-new(tv-app) {
+  animation: tv-page-in 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
+}
+
+@keyframes tv-logo-out {
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+@keyframes tv-page-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+html[data-tv-zoom="out"]::view-transition-new(tv-app) {
+  animation: tv-show 0.28s ease-in 0.12s both;
+}
+
+html[data-tv-zoom]::view-transition-old(root),
+html[data-tv-zoom]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+
+/* The camera goes toward the app, and away from it again. */
+html[data-tv-zoom~="in"]::view-transition-old(root) {
+  animation: tv-toward 0.56s cubic-bezier(0.3, 0.85, 0.22, 1) both;
+}
+
+html[data-tv-zoom~="in"]::view-transition-new(root) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-tv-zoom="out"]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-tv-zoom="out"]::view-transition-new(root) {
+  animation: tv-away 0.56s cubic-bezier(0.3, 0.85, 0.22, 1) both;
+}
+
+@keyframes tv-toward {
+  to {
+    scale: 1.5;
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes tv-away {
+  from {
+    scale: 1.5;
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes tv-show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* From the splash of an app on the TV to one of the other pages: see reveal() in the portfolio. */
+[data-zoom-logo] {
+  view-transition-name: tv-logo;
+}
+
+html[data-tv-reveal] {
+  &::view-transition-old(tv-logo) {
+    animation: tv-reveal-out 0.34s ease-out both;
+  }
+
+  &::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: tv-reveal-fade 0.26s ease-out both;
+  }
+
+  &::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: tv-reveal-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+}
+
+@keyframes tv-reveal-out {
+  to {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+@keyframes tv-reveal-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tv-reveal-in {
+  from {
+    opacity: 0;
+    scale: 0.93;
+  }
+}

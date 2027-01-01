@@ -13,9 +13,6 @@ export function NotFound({ title }: NotFoundRouteProps & { title?: string }) {
             <p className="text-sm">
               go <Link to="/">home</Link>
             </p>
-            <p className="text-sm">
-              look at <Link to="/projects">projects</Link>
-            </p>
           </div>
         </div>
       </div>

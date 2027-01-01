@@ -18,13 +18,18 @@ const config = defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   resolve: { tsconfigPaths: true },
-  plugins: lazyPlugins(() => [
-    devtools(),
-    nitro({ preset: "vercel", rolldownConfig: { external: [/^@sentry\//] } }),
-    tailwindcss(),
-    tanstackStart(),
-    viteReact(),
-  ]),
+  plugins: lazyPlugins(() =>
+    // Tests are plain functions. Nitro needs an HTTP server, and the Start plugin a newer Vitest.
+    process.env.VITEST
+      ? []
+      : [
+          devtools(),
+          nitro({ preset: "vercel", rolldownConfig: { external: [/^@sentry\//] } }),
+          tailwindcss(),
+          tanstackStart(),
+          viteReact(),
+        ],
+  ),
 });
 
 export default config;

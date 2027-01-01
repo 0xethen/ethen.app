@@ -11,19 +11,19 @@
 import { Route as rootRouteImport } from "./routes/__root";
 import { Route as IndexRouteImport } from "./routes/index";
 import { Route as MainRouteRouteImport } from "./routes/_main/route";
+import { Route as PortfolioRouteRouteImport } from "./routes/portfolio/route";
 import { Route as LegalIndexRouteImport } from "./routes/legal/index";
 import { Route as MarketingSitesHgmPrivacyRouteImport } from "./routes/marketing-sites/hgm-privacy";
+import { Route as PortfolioIndexRouteImport } from "./routes/portfolio/index";
+import { Route as PortfolioAppRouteImport } from "./routes/portfolio/$app";
 import { Route as RandomheatIndexRouteImport } from "./routes/randomheat.index";
 import { Route as AliasesConnectIndexRouteImport } from "./routes/_aliases/connect.index";
 import { Route as MainContactIndexRouteImport } from "./routes/_main/contact.index";
 import { Route as MainOldIndexRouteImport } from "./routes/_main/old.index";
-import { Route as MainProjectsIndexRouteImport } from "./routes/_main/projects/index";
-import { Route as MainProjectsPRouteRouteImport } from "./routes/_main/projects/p/route";
 import { Route as MainToyboxIndexRouteImport } from "./routes/_main/toybox.index";
+import { Route as RedirectsProjectsSplatRouteImport } from "./routes/_redirects/projects.$";
 import { Route as RedirectsRSlugRouteImport } from "./routes/_redirects/r.$slug";
 import { Route as RedirectsWithgcpsSplatRouteImport } from "./routes/_redirects/withgcps.$";
-import { Route as MainProjectsPHackgwinnettWebRouteImport } from "./routes/_main/projects/p/hackgwinnett-web";
-import { Route as MainProjectsPNotionCmsDemoRouteImport } from "./routes/_main/projects/p/notion-cms-demo";
 
 const IndexRoute = IndexRouteImport.update({
   id: "/",
@@ -32,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any);
 const MainRouteRoute = MainRouteRouteImport.update({
   id: "/_main",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const PortfolioRouteRoute = PortfolioRouteRouteImport.update({
+  id: "/portfolio",
+  path: "/portfolio",
   getParentRoute: () => rootRouteImport,
 } as any);
 const LegalIndexRoute = LegalIndexRouteImport.update({
@@ -43,6 +48,16 @@ const MarketingSitesHgmPrivacyRoute = MarketingSitesHgmPrivacyRouteImport.update
   id: "/marketing-sites/hgm-privacy",
   path: "/marketing-sites/hgm-privacy",
   getParentRoute: () => rootRouteImport,
+} as any);
+const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
+  id: "/",
+  path: "/",
+  getParentRoute: () => PortfolioRouteRoute,
+} as any);
+const PortfolioAppRoute = PortfolioAppRouteImport.update({
+  id: "/$app",
+  path: "/$app",
+  getParentRoute: () => PortfolioRouteRoute,
 } as any);
 const RandomheatIndexRoute = RandomheatIndexRouteImport.update({
   id: "/randomheat/",
@@ -64,20 +79,15 @@ const MainOldIndexRoute = MainOldIndexRouteImport.update({
   path: "/old/",
   getParentRoute: () => MainRouteRoute,
 } as any);
-const MainProjectsIndexRoute = MainProjectsIndexRouteImport.update({
-  id: "/projects/",
-  path: "/projects/",
-  getParentRoute: () => MainRouteRoute,
-} as any);
-const MainProjectsPRouteRoute = MainProjectsPRouteRouteImport.update({
-  id: "/projects/p",
-  path: "/projects/p",
-  getParentRoute: () => MainRouteRoute,
-} as any);
 const MainToyboxIndexRoute = MainToyboxIndexRouteImport.update({
   id: "/toybox/",
   path: "/toybox/",
   getParentRoute: () => MainRouteRoute,
+} as any);
+const RedirectsProjectsSplatRoute = RedirectsProjectsSplatRouteImport.update({
+  id: "/_redirects/projects/$",
+  path: "/projects/$",
+  getParentRoute: () => rootRouteImport,
 } as any);
 const RedirectsRSlugRoute = RedirectsRSlugRouteImport.update({
   id: "/_redirects/r/$slug",
@@ -89,125 +99,115 @@ const RedirectsWithgcpsSplatRoute = RedirectsWithgcpsSplatRouteImport.update({
   path: "/withgcps/$",
   getParentRoute: () => rootRouteImport,
 } as any);
-const MainProjectsPHackgwinnettWebRoute = MainProjectsPHackgwinnettWebRouteImport.update({
-  id: "/hackgwinnett-web",
-  path: "/hackgwinnett-web",
-  getParentRoute: () => MainProjectsPRouteRoute,
-} as any);
-const MainProjectsPNotionCmsDemoRoute = MainProjectsPNotionCmsDemoRouteImport.update({
-  id: "/notion-cms-demo",
-  path: "/notion-cms-demo",
-  getParentRoute: () => MainProjectsPRouteRoute,
-} as any);
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
+  "/portfolio": typeof PortfolioRouteRouteWithChildren;
   "/marketing-sites/hgm-privacy": typeof MarketingSitesHgmPrivacyRoute;
+  "/portfolio/$app": typeof PortfolioAppRoute;
   "/legal/": typeof LegalIndexRoute;
+  "/portfolio/": typeof PortfolioIndexRoute;
   "/randomheat/": typeof RandomheatIndexRoute;
-  "/projects/p": typeof MainProjectsPRouteRouteWithChildren;
+  "/projects/$": typeof RedirectsProjectsSplatRoute;
   "/r/$slug": typeof RedirectsRSlugRoute;
   "/withgcps/$": typeof RedirectsWithgcpsSplatRoute;
   "/connect/": typeof AliasesConnectIndexRoute;
   "/contact/": typeof MainContactIndexRoute;
   "/old/": typeof MainOldIndexRoute;
-  "/projects/": typeof MainProjectsIndexRoute;
   "/toybox/": typeof MainToyboxIndexRoute;
-  "/projects/p/hackgwinnett-web": typeof MainProjectsPHackgwinnettWebRoute;
-  "/projects/p/notion-cms-demo": typeof MainProjectsPNotionCmsDemoRoute;
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
   "/marketing-sites/hgm-privacy": typeof MarketingSitesHgmPrivacyRoute;
+  "/portfolio/$app": typeof PortfolioAppRoute;
   "/legal": typeof LegalIndexRoute;
+  "/portfolio": typeof PortfolioIndexRoute;
   "/randomheat": typeof RandomheatIndexRoute;
-  "/projects/p": typeof MainProjectsPRouteRouteWithChildren;
+  "/projects/$": typeof RedirectsProjectsSplatRoute;
   "/r/$slug": typeof RedirectsRSlugRoute;
   "/withgcps/$": typeof RedirectsWithgcpsSplatRoute;
   "/connect": typeof AliasesConnectIndexRoute;
   "/contact": typeof MainContactIndexRoute;
   "/old": typeof MainOldIndexRoute;
-  "/projects": typeof MainProjectsIndexRoute;
   "/toybox": typeof MainToyboxIndexRoute;
-  "/projects/p/hackgwinnett-web": typeof MainProjectsPHackgwinnettWebRoute;
-  "/projects/p/notion-cms-demo": typeof MainProjectsPNotionCmsDemoRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
   "/_main": typeof MainRouteRouteWithChildren;
+  "/portfolio": typeof PortfolioRouteRouteWithChildren;
   "/marketing-sites/hgm-privacy": typeof MarketingSitesHgmPrivacyRoute;
+  "/portfolio/$app": typeof PortfolioAppRoute;
   "/legal/": typeof LegalIndexRoute;
+  "/portfolio/": typeof PortfolioIndexRoute;
   "/randomheat/": typeof RandomheatIndexRoute;
-  "/_main/projects/p": typeof MainProjectsPRouteRouteWithChildren;
+  "/_redirects/projects/$": typeof RedirectsProjectsSplatRoute;
   "/_redirects/r/$slug": typeof RedirectsRSlugRoute;
   "/_redirects/withgcps/$": typeof RedirectsWithgcpsSplatRoute;
   "/_aliases/connect/": typeof AliasesConnectIndexRoute;
   "/_main/contact/": typeof MainContactIndexRoute;
   "/_main/old/": typeof MainOldIndexRoute;
-  "/_main/projects/": typeof MainProjectsIndexRoute;
   "/_main/toybox/": typeof MainToyboxIndexRoute;
-  "/_main/projects/p/hackgwinnett-web": typeof MainProjectsPHackgwinnettWebRoute;
-  "/_main/projects/p/notion-cms-demo": typeof MainProjectsPNotionCmsDemoRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
+    | "/portfolio"
     | "/marketing-sites/hgm-privacy"
+    | "/portfolio/$app"
     | "/legal/"
+    | "/portfolio/"
     | "/randomheat/"
-    | "/projects/p"
+    | "/projects/$"
     | "/r/$slug"
     | "/withgcps/$"
     | "/connect/"
     | "/contact/"
     | "/old/"
-    | "/projects/"
-    | "/toybox/"
-    | "/projects/p/hackgwinnett-web"
-    | "/projects/p/notion-cms-demo";
+    | "/toybox/";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
     | "/marketing-sites/hgm-privacy"
+    | "/portfolio/$app"
     | "/legal"
+    | "/portfolio"
     | "/randomheat"
-    | "/projects/p"
+    | "/projects/$"
     | "/r/$slug"
     | "/withgcps/$"
     | "/connect"
     | "/contact"
     | "/old"
-    | "/projects"
-    | "/toybox"
-    | "/projects/p/hackgwinnett-web"
-    | "/projects/p/notion-cms-demo";
+    | "/toybox";
   id:
     | "__root__"
     | "/"
     | "/_main"
+    | "/portfolio"
     | "/marketing-sites/hgm-privacy"
+    | "/portfolio/$app"
     | "/legal/"
+    | "/portfolio/"
     | "/randomheat/"
-    | "/_main/projects/p"
+    | "/_redirects/projects/$"
     | "/_redirects/r/$slug"
     | "/_redirects/withgcps/$"
     | "/_aliases/connect/"
     | "/_main/contact/"
     | "/_main/old/"
-    | "/_main/projects/"
-    | "/_main/toybox/"
-    | "/_main/projects/p/hackgwinnett-web"
-    | "/_main/projects/p/notion-cms-demo";
+    | "/_main/toybox/";
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   MainRouteRoute: typeof MainRouteRouteWithChildren;
+  PortfolioRouteRoute: typeof PortfolioRouteRouteWithChildren;
   MarketingSitesHgmPrivacyRoute: typeof MarketingSitesHgmPrivacyRoute;
   LegalIndexRoute: typeof LegalIndexRoute;
   RandomheatIndexRoute: typeof RandomheatIndexRoute;
+  RedirectsProjectsSplatRoute: typeof RedirectsProjectsSplatRoute;
   RedirectsRSlugRoute: typeof RedirectsRSlugRoute;
   RedirectsWithgcpsSplatRoute: typeof RedirectsWithgcpsSplatRoute;
   AliasesConnectIndexRoute: typeof AliasesConnectIndexRoute;
@@ -229,6 +229,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MainRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    "/portfolio": {
+      id: "/portfolio";
+      path: "/portfolio";
+      fullPath: "/portfolio";
+      preLoaderRoute: typeof PortfolioRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/legal/": {
       id: "/legal/";
       path: "/legal";
@@ -242,6 +249,20 @@ declare module "@tanstack/react-router" {
       fullPath: "/marketing-sites/hgm-privacy";
       preLoaderRoute: typeof MarketingSitesHgmPrivacyRouteImport;
       parentRoute: typeof rootRouteImport;
+    };
+    "/portfolio/": {
+      id: "/portfolio/";
+      path: "/";
+      fullPath: "/portfolio/";
+      preLoaderRoute: typeof PortfolioIndexRouteImport;
+      parentRoute: typeof PortfolioRouteRoute;
+    };
+    "/portfolio/$app": {
+      id: "/portfolio/$app";
+      path: "/$app";
+      fullPath: "/portfolio/$app";
+      preLoaderRoute: typeof PortfolioAppRouteImport;
+      parentRoute: typeof PortfolioRouteRoute;
     };
     "/randomheat/": {
       id: "/randomheat/";
@@ -271,26 +292,19 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MainOldIndexRouteImport;
       parentRoute: typeof MainRouteRoute;
     };
-    "/_main/projects/": {
-      id: "/_main/projects/";
-      path: "/projects";
-      fullPath: "/projects/";
-      preLoaderRoute: typeof MainProjectsIndexRouteImport;
-      parentRoute: typeof MainRouteRoute;
-    };
-    "/_main/projects/p": {
-      id: "/_main/projects/p";
-      path: "/projects/p";
-      fullPath: "/projects/p";
-      preLoaderRoute: typeof MainProjectsPRouteRouteImport;
-      parentRoute: typeof MainRouteRoute;
-    };
     "/_main/toybox/": {
       id: "/_main/toybox/";
       path: "/toybox";
       fullPath: "/toybox/";
       preLoaderRoute: typeof MainToyboxIndexRouteImport;
       parentRoute: typeof MainRouteRoute;
+    };
+    "/_redirects/projects/$": {
+      id: "/_redirects/projects/$";
+      path: "/projects/$";
+      fullPath: "/projects/$";
+      preLoaderRoute: typeof RedirectsProjectsSplatRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
     "/_redirects/r/$slug": {
       id: "/_redirects/r/$slug";
@@ -306,61 +320,45 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof RedirectsWithgcpsSplatRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/_main/projects/p/hackgwinnett-web": {
-      id: "/_main/projects/p/hackgwinnett-web";
-      path: "/hackgwinnett-web";
-      fullPath: "/projects/p/hackgwinnett-web";
-      preLoaderRoute: typeof MainProjectsPHackgwinnettWebRouteImport;
-      parentRoute: typeof MainProjectsPRouteRoute;
-    };
-    "/_main/projects/p/notion-cms-demo": {
-      id: "/_main/projects/p/notion-cms-demo";
-      path: "/notion-cms-demo";
-      fullPath: "/projects/p/notion-cms-demo";
-      preLoaderRoute: typeof MainProjectsPNotionCmsDemoRouteImport;
-      parentRoute: typeof MainProjectsPRouteRoute;
-    };
   }
 }
 
-interface MainProjectsPRouteRouteChildren {
-  MainProjectsPHackgwinnettWebRoute: typeof MainProjectsPHackgwinnettWebRoute;
-  MainProjectsPNotionCmsDemoRoute: typeof MainProjectsPNotionCmsDemoRoute;
-}
-
-const MainProjectsPRouteRouteChildren: MainProjectsPRouteRouteChildren = {
-  MainProjectsPHackgwinnettWebRoute: MainProjectsPHackgwinnettWebRoute,
-  MainProjectsPNotionCmsDemoRoute: MainProjectsPNotionCmsDemoRoute,
-};
-
-const MainProjectsPRouteRouteWithChildren = MainProjectsPRouteRoute._addFileChildren(
-  MainProjectsPRouteRouteChildren,
-);
-
 interface MainRouteRouteChildren {
-  MainProjectsPRouteRoute: typeof MainProjectsPRouteRouteWithChildren;
   MainContactIndexRoute: typeof MainContactIndexRoute;
   MainOldIndexRoute: typeof MainOldIndexRoute;
-  MainProjectsIndexRoute: typeof MainProjectsIndexRoute;
   MainToyboxIndexRoute: typeof MainToyboxIndexRoute;
 }
 
 const MainRouteRouteChildren: MainRouteRouteChildren = {
-  MainProjectsPRouteRoute: MainProjectsPRouteRouteWithChildren,
   MainContactIndexRoute: MainContactIndexRoute,
   MainOldIndexRoute: MainOldIndexRoute,
-  MainProjectsIndexRoute: MainProjectsIndexRoute,
   MainToyboxIndexRoute: MainToyboxIndexRoute,
 };
 
 const MainRouteRouteWithChildren = MainRouteRoute._addFileChildren(MainRouteRouteChildren);
 
+interface PortfolioRouteRouteChildren {
+  PortfolioAppRoute: typeof PortfolioAppRoute;
+  PortfolioIndexRoute: typeof PortfolioIndexRoute;
+}
+
+const PortfolioRouteRouteChildren: PortfolioRouteRouteChildren = {
+  PortfolioAppRoute: PortfolioAppRoute,
+  PortfolioIndexRoute: PortfolioIndexRoute,
+};
+
+const PortfolioRouteRouteWithChildren = PortfolioRouteRoute._addFileChildren(
+  PortfolioRouteRouteChildren,
+);
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MainRouteRoute: MainRouteRouteWithChildren,
+  PortfolioRouteRoute: PortfolioRouteRouteWithChildren,
   MarketingSitesHgmPrivacyRoute: MarketingSitesHgmPrivacyRoute,
   LegalIndexRoute: LegalIndexRoute,
   RandomheatIndexRoute: RandomheatIndexRoute,
+  RedirectsProjectsSplatRoute: RedirectsProjectsSplatRoute,
   RedirectsRSlugRoute: RedirectsRSlugRoute,
   RedirectsWithgcpsSplatRoute: RedirectsWithgcpsSplatRoute,
   AliasesConnectIndexRoute: AliasesConnectIndexRoute,
